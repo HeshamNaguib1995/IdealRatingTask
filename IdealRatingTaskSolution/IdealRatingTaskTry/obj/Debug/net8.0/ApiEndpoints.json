@@ -1,0 +1,23 @@
+[
+  {
+    "ContainingType": "IdealRatingTaskTry.Controllers.PersonController",
+    "Method": "GetPersonData",
+    "RelativePath": "Person/GetPersonData",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "PersonName",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "Country",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  }
+]

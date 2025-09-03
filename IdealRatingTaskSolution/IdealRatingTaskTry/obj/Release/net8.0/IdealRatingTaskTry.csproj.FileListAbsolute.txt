@@ -1,0 +1,6 @@
+C:\Users\TOSHIBA\source\repos\IdealRatingTaskTry\IdealRatingTaskTry\obj\Release\net8.0\IdealRatingTaskTry.csproj.AssemblyReference.cache
+C:\Users\TOSHIBA\source\repos\IdealRatingTaskTry\IdealRatingTaskTry\obj\Release\net8.0\IdealRatingTaskTry.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\TOSHIBA\source\repos\IdealRatingTaskTry\IdealRatingTaskTry\obj\Release\net8.0\IdealRatingTaskTry.AssemblyInfoInputs.cache
+C:\Users\TOSHIBA\source\repos\IdealRatingTaskTry\IdealRatingTaskTry\obj\Release\net8.0\IdealRatingTaskTry.AssemblyInfo.cs
+C:\Users\TOSHIBA\source\repos\IdealRatingTaskTry\IdealRatingTaskTry\obj\Release\net8.0\IdealRatingTaskTry.csproj.CoreCompileInputs.cache
+C:\Users\TOSHIBA\source\repos\IdealRatingTaskTry\IdealRatingTaskTry\obj\Release\net8.0\IdealRatingTaskTry.MvcApplicationPartsAssemblyInfo.cache

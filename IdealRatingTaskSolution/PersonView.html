@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 80%;
+            margin: 20px auto;
+        }
+        th, td {
+            border: 1px solid #aaa;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        th {
+            background: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <div style="width:80%;margin:20px auto;">
+        <label>
+            Person Name:
+            <input type="text" id="personNameInput" />
+        </label>
+        <label style="margin-left:20px;">
+            Country:
+            <input type="text" id="countryInput" />
+        </label>
+        <button id="searchBtn" style="margin-left:20px;">Search</button>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Serial</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Telephone Code</th>
+                <th>Telephone Number</th>
+                <th>Address</th>
+                <th>Country</th>
+            </tr>
+        </thead>
+        <tbody id="person-table-body">
+            <!-- Table rows will be inserted here by JS -->
+        </tbody>
+    </table>
+    <script>
+        function fetchPersonData() {
+            const name = document.getElementById('personNameInput').value.trim();
+            const country = document.getElementById('countryInput').value.trim();
+            let url = 'https://localhost:7174/Person/GetPersonData';
+            const params = new URLSearchParams();
+            if (name) params.append('PersonName', name);
+            if (country) params.append('Country', country);
+            if ([...params].length) url += '?' + params.toString();
+            console.log('Fetching URL:', url);
+            fetch(url)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('HTTP error ' + response.status);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    const tbody = document.getElementById('person-table-body');
+                    tbody.innerHTML = '';
+                    data.forEach((person, idx) => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${idx + 1}</td>
+                            <td>${person["firstName"] || ''}</td>
+                            <td>${person["lastName"] || ''}</td>
+                            <td>${person["telephoneCode"] || ''}</td>
+                            <td>${person["telephoneNumber"] || ''}</td>
+                            <td>${person["address"] || ''}</td>
+                            <td>${person["country"] || ''}</td>
+                        `;
+                        tbody.appendChild(row);
+                    });
+                })
+                .catch(error => {
+                    const tbody = document.getElementById('person-table-body');
+                    let message = error.message;
+                    if (message === 'Failed to fetch') {
+                        message += ' (Network error, CORS issue, or server is unreachable)';
+                    }
+                    tbody.innerHTML = `<tr><td colspan="6">Failed to load data: ${message}</td></tr>`;
+                });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('searchBtn').onclick = fetchPersonData;
+            // Initial load
+            fetchPersonData();
+        });
+    </script>
+</body>
+</html>
